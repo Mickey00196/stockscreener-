@@ -1,0 +1,361 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>BASERATE — Statistical Screening for Equities &amp; Crypto</title>
+<meta name="description" content="A research terminal that scans equities and crypto for known technical and behavioral setups, and attaches an honest, regime-aware historical hit rate to every one of them." />
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 20 20%22><rect x=%221%22 y=%221%22 width=%2218%22 height=%2218%22 rx=%223%22 fill=%22%230a0b0d%22 stroke=%22%23e0a940%22 stroke-width=%221.5%22/><path d=%22M5 14 L5 9 M10 14 L10 6 M15 14 L15 11%22 stroke=%22%23e0a940%22 stroke-width=%221.5%22 stroke-linecap=%22round%22/></svg>" />
+<link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body>
+
+<nav class="site-nav">
+  <div class="container">
+    <a class="brand" href="index.html"><span class="mark"></span>BASERATE</a>
+    <div class="nav-links">
+      <a href="#method">Method</a>
+      <a href="#projection">Scenario Engine</a>
+      <a href="#data">Data</a>
+      <a href="#pricing">Pricing</a>
+      <a href="screener.html">Terminal ↗</a>
+    </div>
+    <div class="nav-cta">
+      <a class="btn-text" href="#">Log in</a>
+      <a class="btn btn-primary btn-sm" href="#pricing">Request access</a>
+    </div>
+  </div>
+</nav>
+
+<!-- ============================= HERO ============================= -->
+<section class="hero">
+  <div class="container hero-grid">
+    <div class="hero-copy">
+      <span class="eyebrow">Institutional screening terminal</span>
+      <h1 class="display-1">Statistical honesty,<br>not signal certainty.</h1>
+      <p class="lede">BASERATE scans the equity and crypto universe for known technical and behavioral setups, then attaches a backtested, regime-aware hit rate — with sample size and confidence interval — to every one of them. No promises. No "buy now." Just the base rate.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#pricing">Request access</a>
+        <a class="btn btn-ghost" href="screener.html">Open the terminal ↗</a>
+      </div>
+      <p class="hero-note">Research tool for professional and institutional use. Historical hit rates are not guarantees of future performance.</p>
+    </div>
+
+    <div class="panel scanner-mini">
+      <div class="panel-header">
+        <span class="live">Live scanner</span>
+        <span>Universe: 6,412 assets</span>
+      </div>
+      <table>
+        <thead>
+          <tr><th>Asset</th><th>Score</th><th>Setup</th><th>Hit rate</th></tr>
+        </thead>
+        <tbody>
+          <tr><td class="sym">NVEC</td><td class="score">91</td><td class="setup">Coiled Spring</td><td>64% <span style="color:var(--text-faint)">(n=212)</span></td></tr>
+          <tr><td class="sym">ETH</td><td class="score">88</td><td class="setup">Whale Accum. Divergence</td><td>59% <span style="color:var(--text-faint)">(n=97)</span></td></tr>
+          <tr><td class="sym">DRXN</td><td class="score">84</td><td class="setup">VCP Breakout</td><td>57% <span style="color:var(--text-faint)">(n=341)</span></td></tr>
+          <tr><td class="sym">SOL</td><td class="score">79</td><td class="setup">Funding Rate Reversion</td><td>52% <span style="color:var(--text-faint)">(n=118)</span></td></tr>
+          <tr><td class="sym">QLTM</td><td class="score">76</td><td class="setup">Dark Pool Absorption</td><td>55% <span style="color:var(--text-faint)">(n=64)</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ============================= LOGOS ============================= -->
+<section style="padding: 0 0 64px;">
+  <div class="container">
+    <div class="logo-row">
+      <span>MERIDIAN CAPITAL</span>
+      <span>NORTH REEF PARTNERS</span>
+      <span>ARGYLE QUANT</span>
+      <span>CASTLETON ASSET MGMT</span>
+      <span>HOLLOWAY &amp; VANCE</span>
+      <span>HELIX DIGITAL ASSETS</span>
+    </div>
+    <div class="logo-caption">Research desks running BASERATE in production</div>
+  </div>
+</section>
+
+<!-- ============================= NOT A SIGNAL GENERATOR ============================= -->
+<section id="method">
+  <div class="container">
+    <div class="section-head">
+      <div class="headline">
+        <span class="eyebrow">Positioning</span>
+        <h2 class="section-title">This is not a signal generator.</h2>
+        <p class="lede">Most screening tools sell certainty. We sell the opposite: a precise, auditable answer to "how often has this actually worked, and under what conditions?"</p>
+      </div>
+    </div>
+    <div class="grid feature-grid">
+      <div class="panel feature-card">
+        <div class="idx">01 / Setup detection</div>
+        <h3 class="card-title">Named, versioned setups</h3>
+        <p>Every pattern — Coiled Spring, VCP Breakout, Options Skew Compression — is a precise, versioned definition in the Setup Registry, not a vague chart shape. You can inspect the exact conditions behind any trigger.</p>
+      </div>
+      <div class="panel feature-card">
+        <div class="idx">02 / Statistical rigor</div>
+        <h3 class="card-title">Hit rate, not hope</h3>
+        <p>Outcomes are labeled with explicit return and drawdown thresholds, validated with walk-forward, purged, embargoed cross-validation — never random k-fold on time-series data — and reported with a Wilson score confidence interval.</p>
+      </div>
+      <div class="panel feature-card">
+        <div class="idx">03 / Regime awareness</div>
+        <h3 class="card-title">Context changes the answer</h3>
+        <p>A 65% hit rate in a low-volatility bull market is a different number in a risk-off regime. Every setup's performance is segmented by market regime, and today's regime match is shown alongside the score.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================= SCENARIO PROJECTION ENGINE ============================= -->
+<section id="projection">
+  <div class="container">
+    <div class="split">
+      <div class="headline">
+        <span class="eyebrow">Scenario projection engine</span>
+        <h2 class="section-title">The closest thing to a forecast we're willing to build — and it's a distribution, not a line.</h2>
+        <p class="lede">For any live setup, BASERATE searches its full historical database for the most similar prior instances — by shape, indicator signature, and setup type — then clusters what actually happened next into scenario buckets.</p>
+        <ul class="check-list">
+          <li><span class="tick">→</span><span><b>Full distribution shown.</b> Median path plus 25/75 and 10/90 percentile bands — the losing scenarios are always rendered, never hidden.</span></li>
+          <li><span class="tick">→</span><span><b>Sample size travels with every claim.</b> A "likely scenario" from 6 analogs is visually flagged low-confidence; one from 300 is not shown the same way.</span></li>
+          <li><span class="tick">→</span><span><b>Regime-matched analogs only.</b> A pattern's 2021 bull-market outcome is not treated as a reliable analog for a risk-off tape.</span></li>
+        </ul>
+      </div>
+
+      <div class="panel cone-panel">
+        <div class="panel-header">
+          <span>NVEC · Coiled Spring · 12-session projection</span>
+          <span>n = 84</span>
+        </div>
+        <canvas id="cone-chart" width="640" height="440" role="img" aria-label="Fan chart showing the distribution of forward price paths across 84 historical analogs, with a median line and 25–75 and 10–90 percentile bands"></canvas>
+        <div class="cone-legend">
+          <span><i style="background:var(--accent)"></i>Median path</span>
+          <span><i style="background:rgba(224,169,64,0.45)"></i>25th–75th pct.</span>
+          <span><i style="background:rgba(224,169,64,0.18)"></i>10th–90th pct.</span>
+        </div>
+        <div class="cone-stats">
+          <div class="cone-stat"><span class="n mono">84</span><span class="l">Historical analogs</span></div>
+          <div class="cone-stat"><span class="n mono">0.85</span><span class="l">Min. similarity</span></div>
+          <div class="cone-stat"><span class="n mono">58%</span><span class="l">Continuation</span></div>
+          <div class="cone-stat"><span class="n mono">27%</span><span class="l">Failed breakout</span></div>
+        </div>
+        <div class="cone-narrative">
+          <p><b>Current setup matches 84 historical analogs</b> (similarity ≥ 0.85). In 58% of cases, price continued higher (median +9.2% over 12 sessions). In 27% of cases, the breakout failed and price reverted to the range within 5 sessions. In 15% of cases, price chopped sideways. <b>Confidence: moderate</b> — sample size 84, regime-consistent with current market: yes.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================= DATA LAYER ============================= -->
+<section id="data">
+  <div class="container">
+    <div class="section-head">
+      <div class="headline">
+        <span class="eyebrow">Data layer</span>
+        <h2 class="section-title">Fused across price, flow, and behavior.</h2>
+      </div>
+      <a class="btn-text" href="screener.html">See it scored in the terminal ↗</a>
+    </div>
+    <div class="grid data-grid">
+      <div class="data-cell"><span class="cat">Price &amp; volume</span><p>Tick-level equity and normalized cross-exchange crypto feeds, point-in-time correct — no lookahead bias.</p></div>
+      <div class="data-cell"><span class="cat">Options flow</span><p>Call/put skew, IV rank delta, and unusual volume from OPRA and CBOE DataShop.</p></div>
+      <div class="data-cell"><span class="cat">On-chain</span><p>Exchange net flow, whale accumulation, funding rate deviation, MVRV/NVT percentile.</p></div>
+      <div class="data-cell"><span class="cat">Filings &amp; insider</span><p>SEC EDGAR 13F and Form 4 footprints, short interest trend, days-to-cover.</p></div>
+      <div class="data-cell"><span class="cat">Sentiment</span><p>Social mention velocity and novelty scoring, filtered for bot and coordinated-campaign activity.</p></div>
+      <div class="data-cell"><span class="cat">Search trend</span><p>Google Trends velocity as a retail-attention proxy.</p></div>
+      <div class="data-cell"><span class="cat">Macro overlay</span><p>Rates, FX, credit spreads, and VIX/MOVE as regime inputs; FOMC/CPI/NFP calendar suppression.</p></div>
+      <div class="data-cell"><span class="cat">Feature store</span><p>Every feature normalized to a cross-sectional percentile, computed strictly as-of the bar.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================= COMPLIANCE ============================= -->
+<section>
+  <div class="container">
+    <div class="section-head">
+      <div class="headline">
+        <span class="eyebrow">Built for regulated desks</span>
+        <h2 class="section-title">Every score is reproducible and auditable.</h2>
+      </div>
+    </div>
+    <div class="grid compliance-grid">
+      <div class="compliance-card">
+        <div class="num mono">01</div>
+        <h3>Full audit trail</h3>
+        <p>Data source, feature values, weights, and model version are logged for every historical score and exportable for SEC/FINRA recordkeeping review.</p>
+      </div>
+      <div class="compliance-card">
+        <div class="num mono">02</div>
+        <h3>Champion / challenger promotion</h3>
+        <p>New setups and model versions are sandboxed and reviewed by a quant researcher before they can affect production scoring.</p>
+      </div>
+      <div class="compliance-card">
+        <div class="num mono">03</div>
+        <h3>Survivorship-bias-free history</h3>
+        <p>Backtests run against point-in-time index membership, including delisted and bankrupt constituents — not today's index looking backward.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================= PRICING ============================= -->
+<section id="pricing">
+  <div class="container">
+    <div class="section-head" style="justify-content:center; text-align:center;">
+      <div class="headline" style="max-width:560px; margin:0 auto;">
+        <span class="eyebrow">Access</span>
+        <h2 class="section-title">Priced for the desks that use it.</h2>
+        <p class="lede" style="margin:0 auto;">Every tier ships with the full audit trail and standing disclaimers. Nothing is gated behind a "trust us."</p>
+      </div>
+    </div>
+    <div class="grid pricing-grid">
+      <div class="panel price-card">
+        <span class="tier-tag">Analyst</span>
+        <div class="amount mono">$480<sup>/mo</sup></div>
+        <p class="desc">Full technical + sentiment scanner for a single seat.</p>
+        <ul class="plan-list">
+          <li>Full equity + crypto universe scan</li>
+          <li>Setup Explorer with hit-rate history</li>
+          <li>Scenario Projection Engine</li>
+          <li>Email &amp; webhook alerts</li>
+        </ul>
+        <a class="btn btn-ghost" href="#">Request access</a>
+      </div>
+      <div class="panel price-card featured">
+        <span class="tier-tag">Desk</span>
+        <div class="amount mono">$2,400<sup>/mo</sup></div>
+        <p class="desc">Shared workspaces for a research team, up to 8 seats.</p>
+        <ul class="plan-list">
+          <li>Everything in Analyst</li>
+          <li>Custom setup authoring &amp; sandboxing</li>
+          <li>Configurable composite score weighting</li>
+          <li>Collaborative annotation &amp; version history</li>
+          <li>Priority data-vendor cross-validation</li>
+        </ul>
+        <a class="btn btn-primary" href="#">Request access</a>
+      </div>
+      <div class="panel price-card">
+        <span class="tier-tag">Institutional</span>
+        <div class="amount mono">Custom</div>
+        <p class="desc">Full audit exports, SSO/SAML, and dedicated infrastructure.</p>
+        <ul class="plan-list">
+          <li>Everything in Desk</li>
+          <li>SOC 2 Type II environment, SSO/SAML</li>
+          <li>FIX/OMS-EMS integration</li>
+          <li>Alternative &amp; proprietary data onboarding</li>
+          <li>Dedicated model-risk liaison</li>
+        </ul>
+        <a class="btn btn-ghost" href="#">Talk to sales</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================= TESTIMONIAL ============================= -->
+<section>
+  <div class="container">
+    <div class="panel testimonial-panel">
+      <div class="avatar-ring"><div class="avatar-inner">JH</div></div>
+      <div>
+        <blockquote>"Before this, we ran an internal signal ratio no one could explain in a compliance review. Now every score decomposes into the exact setups and hit rates behind it. That's the difference between a tool and a toy."</blockquote>
+        <cite>J. HOLLOWAY — HEAD OF QUANTITATIVE RESEARCH, HOLLOWAY &amp; VANCE</cite>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================= FAQ ============================= -->
+<section>
+  <div class="container">
+    <div class="section-head">
+      <div class="headline">
+        <span class="eyebrow">Questions</span>
+        <h2 class="section-title">Frequently asked</h2>
+      </div>
+    </div>
+    <div class="faq-list" id="faq-list">
+      <div class="faq-item" data-open="false">
+        <button class="faq-q">Does BASERATE predict prices?<span class="plus">+</span></button>
+        <div class="faq-a"><p>No. It ranks probability using backtested, regime-segmented hit rates. Every scenario shown includes its sample size and confidence interval, and losing outcomes are always rendered alongside winning ones — never a single confident line.</p></div>
+      </div>
+      <div class="faq-item" data-open="false">
+        <button class="faq-q">How is the backtest validated?<span class="plus">+</span></button>
+        <div class="faq-a"><p>Walk-forward, purged, embargoed cross-validation — never random k-fold on time-series data. We report precision, recall, and false-positive rate per setup and per market regime, and re-validate on a nightly cadence.</p></div>
+      </div>
+      <div class="faq-item" data-open="false">
+        <button class="faq-q">Can I define my own setups?<span class="plus">+</span></button>
+        <div class="faq-a"><p>Desk and Institutional tiers can clone and adjust any setup's parameters in a sandbox and see the hit rate recalculated immediately. Nothing reaches production scoring until a researcher promotes it.</p></div>
+      </div>
+      <div class="faq-item" data-open="false">
+        <button class="faq-q">Is this suitable for a regulated fund?<span class="plus">+</span></button>
+        <div class="faq-a"><p>The audit panel logs data source, feature values, weights, and model version behind every historical score, exportable for SEC/FINRA recordkeeping review. Any deployment should still go through your firm's own compliance and model-risk process.</p></div>
+      </div>
+      <div class="faq-item" data-open="false">
+        <button class="faq-q">What happens when a setup stops working?<span class="plus">+</span></button>
+        <div class="faq-a"><p>Live hit rates are tracked against backtested expectations continuously. When live performance diverges beyond a statistical threshold, the setup is automatically flagged for research review before it's demoted or retired.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================= CTA ============================= -->
+<section class="cta-band">
+  <div class="container">
+    <span class="eyebrow">Start scanning</span>
+    <h2 class="display-2" style="margin-top:14px;">Bring statistical rigor to your screening desk.</h2>
+    <p class="lede">Request access and we'll set up your first watchlist within a day.</p>
+    <div class="cta-actions" style="margin-top:30px;">
+      <a class="btn btn-primary" href="#pricing">Request access</a>
+      <a class="btn btn-ghost" href="screener.html">Explore the terminal ↗</a>
+    </div>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <a class="brand" href="index.html"><span class="mark"></span>BASERATE</a>
+        <p style="margin-top:16px; font-size:0.86rem; max-width:32ch;">A research and screening terminal. Not a broker-dealer, not investment advice.</p>
+      </div>
+      <div>
+        <h4>Product</h4>
+        <ul>
+          <li><a href="#method">Method</a></li>
+          <li><a href="#projection">Scenario engine</a></li>
+          <li><a href="screener.html">Terminal</a></li>
+          <li><a href="#pricing">Pricing</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Resources</h4>
+        <ul>
+          <li><a href="#data">Data sources</a></li>
+          <li><a href="#">Setup registry docs</a></li>
+          <li><a href="#">API reference</a></li>
+          <li><a href="#">Status</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Company &amp; trust</h4>
+        <ul>
+          <li><a href="#">Compliance &amp; audit</a></li>
+          <li><a href="#">Security</a></li>
+          <li><a href="#">Careers</a></li>
+          <li><a href="#">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="disclaimer-strip">
+      <div class="container" style="padding:0;">
+        BASERATE is a research and screening tool, not investment advice. Historical hit rates are backtested, regime-segmented estimates with disclosed sample sizes and confidence intervals — they are not guarantees of future performance. Past setup performance does not predict individual outcomes. Any deployment at a regulated fund should go through that firm's own compliance and model-risk review process. © 2026 Baserate Research Inc.
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/js/cone-chart.js"></script>
+<script src="assets/js/main.js"></script>
+</body>
+</html>

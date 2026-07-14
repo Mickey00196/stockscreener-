@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Scanner — BASERATE Terminal</title>
+<meta name="description" content="Illustrative demo of the BASERATE scanner: composite score, category sub-scores, triggering setups, historical hit rate, and regime match for a live watchlist." />
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 20 20%22><rect x=%221%22 y=%221%22 width=%2218%22 height=%2218%22 rx=%223%22 fill=%22%230a0b0d%22 stroke=%22%23e0a940%22 stroke-width=%221.5%22/><path d=%22M5 14 L5 9 M10 14 L10 6 M15 14 L15 11%22 stroke=%22%23e0a940%22 stroke-width=%221.5%22 stroke-linecap=%22round%22/></svg>" />
+<link rel="stylesheet" href="assets/css/style.css" />
+<link rel="stylesheet" href="assets/css/screener.css" />
+</head>
+<body class="app-body">
+
+<div class="app-topbar">
+  <a class="brand" href="index.html"><span class="mark"></span>BASERATE</a>
+  <div class="universe-tabs">
+    <button class="active" data-cls="all">All</button>
+    <button data-cls="equity">Equities</button>
+    <button data-cls="crypto">Crypto</button>
+  </div>
+  <div class="topbar-search">
+    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+    Search asset or setup…
+  </div>
+  <div class="regime-indicator">
+    Current regime <span class="badge badge-regime">Low-Vol Bull · 73% confidence</span>
+  </div>
+  <a class="back-link" href="index.html">← Back to site</a>
+</div>
+
+<div class="app-body-grid">
+
+  <aside class="filters">
+    <div class="filter-group">
+      <h4>Min. composite score</h4>
+      <input id="score-range" class="filter-range" type="range" min="0" max="100" value="0" step="1">
+      <div class="filter-range-label"><span id="score-range-val">0</span><span>100</span></div>
+    </div>
+    <div class="filter-group">
+      <h4>Triggering setup</h4>
+      <div id="setup-filters"></div>
+    </div>
+    <div class="filter-group">
+      <h4>Confidence band</h4>
+      <label class="filter-check"><span class="badge badge-high">High</span><span class="count mono">n ≥ 150</span></label>
+      <label class="filter-check"><span class="badge badge-mod">Moderate</span><span class="count mono">40–149</span></label>
+      <label class="filter-check"><span class="badge badge-low">Low</span><span class="count mono">&lt; 40</span></label>
+    </div>
+    <div class="filter-group">
+      <h4>About this view</h4>
+      <p style="font-size:0.78rem; line-height:1.55;">Illustrative demo data. Colors indicate historical sample-size confidence, not a buy or sell signal.</p>
+    </div>
+  </aside>
+
+  <main class="scanner-main">
+    <div class="scanner-toolbar">
+      <span id="row-count" class="count mono">— assets</span>
+      <div class="legend">
+        <span><i style="background:var(--positive)"></i>High confidence</span>
+        <span><i style="background:var(--accent)"></i>Moderate</span>
+        <span><i style="background:var(--text-faint)"></i>Low</span>
+      </div>
+    </div>
+    <div class="tabular-scroll">
+      <table class="scan-table">
+        <thead id="scan-thead">
+          <tr>
+            <th data-sort="sym">Asset</th>
+            <th data-sort="chg">Chg</th>
+            <th data-sort="score">Composite</th>
+            <th>Sub-scores</th>
+            <th>Triggering setup</th>
+            <th data-sort="hr">Hit rate</th>
+            <th>Confidence</th>
+            <th>Regime</th>
+          </tr>
+        </thead>
+        <tbody id="scan-tbody"></tbody>
+      </table>
+    </div>
+  </main>
+
+  <aside class="drilldown">
+    <div class="dd-header">
+      <div class="sym-row">
+        <span id="dd-sym" class="sym">—</span>
+        <span id="dd-price" class="price">—</span>
+      </div>
+      <div id="dd-name" class="name">—</div>
+    </div>
+
+    <div class="dd-section">
+      <h4>Composite score</h4>
+      <div style="display:flex; align-items:baseline; gap:12px;">
+        <span id="dd-composite" class="mono" style="font-size:2rem; color:var(--accent-strong);">—</span>
+        <span id="dd-regime-badge" class="badge">—</span>
+      </div>
+      <div id="dd-subscores" style="margin-top:14px;"></div>
+    </div>
+
+    <div class="dd-section">
+      <h4>Triggering setup</h4>
+      <p id="dd-setup" style="font-size:0.92rem; color:var(--text);">—</p>
+    </div>
+
+    <div class="dd-section dd-cone">
+      <h4>Scenario projection</h4>
+      <canvas id="dd-cone-chart" width="380" height="180" role="img" aria-label="Fan chart of historical forward outcomes for the selected asset's setup"></canvas>
+      <p id="dd-narrative" class="dd-narrative">—</p>
+    </div>
+  </aside>
+
+</div>
+
+<div class="app-disclaimer">
+  Illustrative demo data — not live market data. Historical hit rates are backtested, regime-segmented estimates with disclosed sample sizes; they are not guarantees of future performance. Not investment advice.
+</div>
+
+<script src="assets/js/cone-chart.js"></script>
+<script src="assets/js/screener.js"></script>
+</body>
+</html>
