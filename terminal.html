@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Terminal — BASERATE</title>
+<meta name="description" content="Look up a symbol for a real technical + fundamental read: indicator-driven trend/momentum/volume scoring, valuation/profitability/growth scoring, and a transparent Buy/Hold/Sell verdict." />
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 20 20%22><rect x=%221%22 y=%221%22 width=%2218%22 height=%2218%22 rx=%223%22 fill=%22%230a0b0d%22 stroke=%22%23e0a940%22 stroke-width=%221.5%22/><path d=%22M5 14 L5 9 M10 14 L10 6 M15 14 L15 11%22 stroke=%22%23e0a940%22 stroke-width=%221.5%22 stroke-linecap=%22round%22/></svg>" />
+<link rel="stylesheet" href="assets/css/style.css" />
+<link rel="stylesheet" href="assets/css/screener.css" />
+<link rel="stylesheet" href="assets/css/terminal.css" />
+</head>
+<body class="app-body">
+
+<div class="term-topbar">
+  <a class="brand" href="index.html"><span class="mark"></span>BASERATE</a>
+  <a class="back-link" href="screener.html">Scanner</a>
+  <a class="back-link" href="index.html">← Site</a>
+  <form class="term-search" id="term-search-form">
+    <input id="term-symbol-input" type="text" placeholder="Symbol, e.g. AAPL" maxlength="10" autocomplete="off" />
+    <button class="btn btn-primary btn-sm" type="submit">Analyze</button>
+  </form>
+</div>
+
+<div class="term-shell">
+
+  <div id="term-empty" class="term-empty">
+    <span class="eyebrow">Symbol terminal</span>
+    <h2 class="section-title" style="margin-top:14px;">Real technical + fundamental analysis, on demand.</h2>
+    <p class="lede" style="margin:14px auto 0;">Enter a ticker above. Indicators (SMA/RSI/MACD/Bollinger/ATR) and fundamentals (valuation, profitability, growth, analyst target) are computed live and combined into a transparent, weighted Buy/Hold/Sell read — every factor and its score is shown, nothing is a black box.</p>
+  </div>
+
+  <div id="term-loading" class="term-loading" hidden>Fetching &amp; scoring…</div>
+
+  <div id="term-error" class="term-error" hidden>
+    <h2 id="term-error-title" class="section-title">—</h2>
+    <p id="term-error-body"></p>
+    <div id="term-error-hint" class="no-key-hint" hidden></div>
+  </div>
+
+  <div id="term-demo-banner" class="confidence-note" style="max-width:1320px; margin:0 auto 16px; text-align:center;" hidden>
+    Demo data — no ALPHA_VANTAGE_API_KEY configured on the server. Indicators and fundamentals below are deterministic synthetic data, not live prices.
+  </div>
+
+  <div id="term-result" class="term-grid" hidden>
+    <div class="stack" style="--gap: 20px;">
+
+      <div class="panel verdict-hero">
+        <div class="id-block">
+          <span id="v-symbol" class="sym">—</span>
+          <span id="v-price" class="price">—</span>
+          <span id="v-name" class="company-name"></span>
+        </div>
+        <div id="v-pill" class="verdict-pill tone-mod">—</div>
+        <div class="verdict-meta">
+          <span id="v-composite" class="composite">—</span>
+          <span>Composite score, as of <span id="v-asof">—</span></span>
+        </div>
+      </div>
+      <div id="v-confidence" class="confidence-note" hidden></div>
+
+      <div class="panel chart-panel">
+        <div class="panel-header"><span>Price · SMA20 / SMA50 · Bollinger(20,2)</span><span id="chart-symbol-label"></span></div>
+        <canvas class="price-chart" id="price-chart"></canvas>
+        <div class="chart-legend">
+          <span><i style="background:#eae7e0"></i>Close</span>
+          <span><i style="background:#f2c168"></i>SMA20</span>
+          <span><i style="background:rgba(224,169,64,0.55)"></i>SMA50</span>
+          <span><i style="background:rgba(124,143,214,0.5)"></i>Bollinger band</span>
+        </div>
+        <div class="chart-sub-row">
+          <div>
+            <div class="chart-sub-label">RSI(14)</div>
+            <canvas class="sub-chart" id="rsi-chart"></canvas>
+          </div>
+          <div>
+            <div class="chart-sub-label">MACD histogram (12,26,9)</div>
+            <canvas class="sub-chart" id="macd-chart"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="disclaimer-strip" id="v-disclaimer" style="border-top:none;"></div>
+      </div>
+    </div>
+
+    <div>
+      <div class="panel breakdown-panel">
+        <div class="panel-header"><span>Technical breakdown</span><span id="tech-score-label"></span></div>
+        <div id="tech-breakdown"></div>
+      </div>
+
+      <div class="panel breakdown-panel">
+        <div class="panel-header"><span>Fundamental breakdown</span><span id="fund-score-label"></span></div>
+        <div id="fund-meta" class="fundamentals-meta" hidden></div>
+        <div id="fund-breakdown"></div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<script src="assets/js/price-chart.js"></script>
+<script src="assets/js/terminal.js"></script>
+</body>
+</html>
